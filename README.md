@@ -1,59 +1,57 @@
-# Projet — Deep Learning (TensorFlow / Keras)
+# Projet Deep Learning — Groupe 7
 
-> Dr. Noulapeu N. A. | ENSPD Douala | Niveau 3 SDIA
+## Description
+Ce projet implémente deux missions de deep learning :
+- **Mission 1** : Classification d'images sur CIFAR-10 avec un CNN personnalisé
+- **Mission 2** : Prédiction de séries temporelles sur le dataset Jena Climate avec un LSTM
 
-## Structure du projet
-
+## Structure
 ```
 projet_deep_learning/
-├── data/                    # Jeux de donnees bruts
 ├── models/
-│   ├── cnn_model.py         # Classe CustomCNN (API Subclassing)
-│   └── rnn_model.py         # Classe CustomLSTM (API Subclassing)
+│   ├── cnn_model.py       # Architecture CustomCNN
+│   └── rnn_model.py       # Architecture CustomLSTM
 ├── utils/
-│   ├── data_loader.py       # Chargement + preprocessing (tf.data)
-│   └── visualize.py         # Courbes, matrice de confusion, predictions
-├── experiments/                 # Modeles sauvegardes + graphiques (genere auto)
-├── train.py                 # Script d entrainement principal
-├── evaluate.py              # Script d evaluation
-└── requirements.txt
+│   ├── data_loader.py     # Chargement et prétraitement des données
+│   └── visualize.py       # Visualisations
+├── train.py               # Script d'entraînement
+├── evaluate.py            # Script d'évaluation
+├── requirements.txt       # Dépendances
+└── README.md
 ```
 
 ## Installation
-
 ```bash
 pip install -r requirements.txt
 ```
 
-## Mission 1 — CNN sur CIFAR-10
+## Utilisation
 
+### Entraînement CNN
 ```bash
-# Entrainement
-python train.py --task cnn --epochs 50 --batch 64
+python train.py --task cnn --epochs 100 --batch 64
+```
 
-# Evaluation
+### Entraînement LSTM
+```bash
+python train.py --task lstm --csv data/jena_climate/jena_climate_2009_2016.csv --target "T (degC)" --epochs 100 --batch 64
+```
+
+### Évaluation CNN
+```bash
 python evaluate.py --task cnn
 ```
 
-## Mission 2 — LSTM Serie Temporelle
-
-
+### Évaluation LSTM
 ```bash
-# Entrainement
-python train.py --task lstm --csv projet_deep_learning/data/jena_climate/jena_climate_2009_2016.csv --target "T (degC)" --epochs 50
-
-# Evaluation
-python --task lstm --csv projet_deep_learning/data/jena_climate/jena_climate_2009_2016.csv --target "T (degC)" 
+python evaluate.py --task lstm --csv data/jena_climate/jena_climate_2009_2016.csv --target "T (degC)"
 ```
 
-## Livrables generes automatiquement dans `projet_deep_learning/experiments`
+## Résultats
+| Modèle | Métrique | Résultat |
+|--------|----------|----------|
+| CNN (CIFAR-10) | Accuracy | 80.1% |
+| LSTM (Jena Climate) | Val MSE | 0.001 |
 
-| Fichier | Description |
-|---|---|
-| `best_cnn.keras` | Meilleurs poids CNN (ModelCheckpoint) |
-| `best_lstm.keras` | Meilleurs poids LSTM (ModelCheckpoint) |
-| `cnn_history.png` | Courbes Train/Val Loss + Accuracy |
-| `lstm_history.png` | Courbes Train/Val Loss (MSE) |
-| `cnn_confusion_matrix.png` | Matrice de confusion CIFAR-10 |
-| `lstm_predictions.png` | Reelle vs Prediction (echelle originale) |
-| `scaler.pkl` | MinMaxScaler serialise pour evaluate.py |
+## Membres du groupe 7
+- Shin Dawn Santana
