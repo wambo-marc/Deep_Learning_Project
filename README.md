@@ -1,4 +1,4 @@
-# Projet Deep Learning — Groupe 7
+# Projet Deep Learning — Groupe 12
 
 ## Description
 Ce projet implémente deux missions de deep learning :
